@@ -6,4 +6,5 @@
 
 from hydra import initialize_config_module
 
+from .build_sam import load_model
 initialize_config_module("sam2_configs", version_base="1.2")
