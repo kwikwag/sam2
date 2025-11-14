@@ -1,12 +1,12 @@
 #version 300 es
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 
+//
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
-// 
+//
 //     http://www.apache.org/licenses/LICENSE-2.0
-// 
+//
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -46,7 +46,7 @@ void main() {
     color1 = texture(uMaskTexture0, vec2(vTexCoord.y, vTexCoord.x));
   }
   if(uNumMasks > 1) {
-    color2 = texture(uMaskTexture1, vec2(vTexCoord.y, vTexCoord.x));    
+    color2 = texture(uMaskTexture1, vec2(vTexCoord.y, vTexCoord.x));
   }
   if(uNumMasks > 2) {
     color3 = texture(uMaskTexture2, vec2(vTexCoord.y, vTexCoord.x));

@@ -38,10 +38,9 @@ from data.data_types import (
 )
 from data.loader import get_video
 from data.store import get_videos
-from data.transcoder import get_video_metadata, transcode, VideoMetadata
+from data.transcoder import VideoMetadata, get_video_metadata, transcode
 from inference.data_types import (
     AddPointsRequest,
-    CancelPropagateInVideoRequest,
     CancelPropagateInVideoRequest,
     ClearPointsInFrameRequest,
     ClearPointsInVideoRequest,

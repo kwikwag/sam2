@@ -1,12 +1,12 @@
 #version 300 es
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 
+//
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
-// 
+//
 //     http://www.apache.org/licenses/LICENSE-2.0
-// 
+//
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -64,7 +64,7 @@ void main() {
     float pattern = sin(a * lines);
     // smoothstep for antialiasing
     float line = smoothstep(2.8 / uSize.y, 0.0, length(fragCoordT) * abs(sin(a)));
-    
+
     vec4 colorToBlend = uLineColor ? vec4(color1.rgb, 0.80f) : vec4(1.0f);
     bool visible = bbox0 != vec4(0.0f);
 
@@ -88,7 +88,7 @@ void main() {
 
     float pattern = sin(a * lines);
     float line = smoothstep(2.8 / uSize.y, 0.0, length(fragCoordT) * abs(sin(a)));
-    
+
     vec4 colorToBlend = uLineColor ? vec4(color2.rgb, 0.8f) : vec4(1.0f);
     bool visible = bbox1 != vec4(0.0f);
 
@@ -100,7 +100,7 @@ void main() {
       scoped = true;
     } else if (!uInterleave && visible) {
       vec4 tempColor = uLineColor ? vec4(color2.rgb * line, line) : vec4(line);
-      scopedColor += tempColor;    
+      scopedColor += tempColor;
       scoped = true;
     }
   }

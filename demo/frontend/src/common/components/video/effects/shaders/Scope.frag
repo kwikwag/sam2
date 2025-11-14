@@ -1,12 +1,12 @@
 #version 300 es
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 
+//
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
-// 
+//
 //     http://www.apache.org/licenses/LICENSE-2.0
-// 
+//
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -64,7 +64,7 @@ void main() {
     float distX1 = (vTexCoord.x - center1.x) / radiusX1;
     float distY1 = (vTexCoord.y - center1.y) / radiusY1;
     float dist1 = sqrt(pow(distX1, 2.0f) + pow(distY1, 2.0f));
-   
+
     if(uFillColor) {
       if(dist1 >= radiusThreshold - tickness && dist1 <= radiusThreshold) {
         scoped = true;

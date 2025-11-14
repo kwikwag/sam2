@@ -1,12 +1,12 @@
 #version 300 es
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 
+//
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
-// 
+//
 //     http://www.apache.org/licenses/LICENSE-2.0
-// 
+//
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -65,7 +65,7 @@ void main() {
     if(uFill) {
       emojiColor = texture(uEmojiTexture, adjustedTexCoord);
     }
-    
+
     totalMaskValue += maskValue0;
   }
   if(uNumMasks > 1) {
@@ -82,7 +82,7 @@ void main() {
     if(uFill && emojiColor.a == 0.0f) {
       emojiColor = texture(uEmojiTexture, adjustedTexCoord);
     }
-      
+
     totalMaskValue += maskValue1;
   }
   if(uNumMasks > 2) {

@@ -13,6 +13,7 @@ from hydra.utils import instantiate
 from omegaconf import OmegaConf
 
 import sam2
+
 from .utils.misc import variant_to_config_mapping
 
 # Check if the user is running Python from the parent directory of the sam2 repo
@@ -67,7 +68,6 @@ HF_MODEL_ID_TO_FILENAMES = {
         "sam2.1_hiera_large.pt",
     ),
 }
-
 
 
 def load_model(

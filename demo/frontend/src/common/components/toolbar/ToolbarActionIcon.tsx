@@ -60,11 +60,11 @@ export default function ToolbarActionIcon({
       onClick={handleClick}
       className={`relative rounded-lg h-full flex items-center justify-center select-none
       ${!isDisabled && 'cursor-pointer hover:bg-black'}
-      ${span === 1 && 'col-span-1'} 
+      ${span === 1 && 'col-span-1'}
       ${span === 2 && 'col-span-2'}
-      ${variant === 'button' && (isDisabled ? 'bg-graydark-500 text-gray-300' : 'bg-graydark-700 hover:bg-graydark-800 text-white')} 
+      ${variant === 'button' && (isDisabled ? 'bg-graydark-500 text-gray-300' : 'bg-graydark-700 hover:bg-graydark-800 text-white')}
       ${variant === 'toggle' && (isActive ? BLUE_PINK_FILL_BR : 'bg-inherit')}
-      ${variant === 'flat' && (isDisabled ? ' text-gray-600' : 'text-white')} 
+      ${variant === 'flat' && (isDisabled ? ' text-gray-600' : 'text-white')}
       `}>
       <div className="py-4 px-2">
         <div className="flex items-center justify-center">

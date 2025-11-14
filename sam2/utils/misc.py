@@ -15,7 +15,6 @@ from PIL import Image
 from torch.nn.attention import SDPBackend
 from tqdm import tqdm
 
-
 variant_to_config_mapping: Dict[str, str] = {
     "tiny": "sam2_hiera_t.yaml",
     "small": "sam2_hiera_s.yaml",
@@ -25,6 +24,7 @@ variant_to_config_mapping: Dict[str, str] = {
 
 IS_CUDA_AVAILABLE = torch.cuda.is_available()
 DEFAULT_DEVICE = torch.device("cuda" if IS_CUDA_AVAILABLE else "cpu")
+
 
 def get_sdp_backends(dropout_p: float) -> Union[List[SDPBackend], SDPBackend]:
     backends = []

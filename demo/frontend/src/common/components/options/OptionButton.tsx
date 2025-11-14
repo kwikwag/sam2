@@ -54,7 +54,7 @@ export default function OptionButton({
   const ButtonBase = (
     <div
       onClick={handleClick}
-      className={`relative rounded-lg h-full flex items-center justify-center 
+      className={`relative rounded-lg h-full flex items-center justify-center
 ${variant === 'default' ? 'bg-graydark-700' : ''}
 ${!isDisabled && 'cursor-pointer'}
 ${isDisabled ? 'text-gray-300' : ''}

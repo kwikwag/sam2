@@ -1,12 +1,12 @@
 #version 300 es
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 
+//
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
-// 
+//
 //     http://www.apache.org/licenses/LICENSE-2.0
-// 
+//
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -94,13 +94,13 @@ void main() {
     vec4 saturatedColor = lowerSaturation(color1, saturationFactor);
     vec4 plainColor= vec4(vec3(saturatedColor).rgb, 1.0);
     vec4 rippleColor = vec4(color1.rgb, 0.2);
-    
+
     if (uActiveMask == 0 && uTime < timeThreshold) {
       float dist = length(adjustedClickCoord);
       float colorFactor = abs(sin((dist - uTime) * numRipples));
       plainColor = vec4(mix(rippleColor, plainColor, colorFactor));
     };
-    
+
     if (uTime >= timeThreshold) {
       plainColor= vec4(vec3(saturatedColor).rgb, 1.0);
     }
