@@ -13,6 +13,7 @@ from hydra.utils import instantiate
 from omegaconf import OmegaConf
 
 import sam2
+from .utils.misc import VARIANTS, variant_to_config_mapping
 
 # Check if the user is running Python from the parent directory of the sam2 repo
 # (i.e. the directory where this repo is cloned into) -- this is not supported since
@@ -68,10 +69,31 @@ HF_MODEL_ID_TO_FILENAMES = {
 }
 
 
+
+def load_model(
+    variant: str,
+    ckpt_path=None,
+    device="cpu",
+    mode="eval",
+    hydra_overrides_extra=[],
+    apply_postprocessing=True,
+) -> torch.nn.Module:
+    assert variant in VARIANTS, f"only accepted variants are {VARIANTS}"
+
+    return build_sam2(
+        config_file=variant_to_config_mapping[variant],
+        ckpt_path=ckpt_path,
+        device=device,
+        mode=mode,
+        hydra_overrides_extra=hydra_overrides_extra,
+        apply_postprocessing=apply_postprocessing,
+    )
+
+
 def build_sam2(
     config_file,
     ckpt_path=None,
-    device="cuda",
+    device="cpu",
     mode="eval",
     hydra_overrides_extra=[],
     apply_postprocessing=True,
@@ -100,7 +122,7 @@ def build_sam2(
 def build_sam2_video_predictor(
     config_file,
     ckpt_path=None,
-    device="cuda",
+    device="cpu",
     mode="eval",
     hydra_overrides_extra=[],
     apply_postprocessing=True,
