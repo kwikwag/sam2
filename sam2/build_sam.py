@@ -13,7 +13,7 @@ from hydra.utils import instantiate
 from omegaconf import OmegaConf
 
 import sam2
-from .utils.misc import VARIANTS, variant_to_config_mapping
+from .utils.misc import variant_to_config_mapping
 
 # Check if the user is running Python from the parent directory of the sam2 repo
 # (i.e. the directory where this repo is cloned into) -- this is not supported since
@@ -78,7 +78,8 @@ def load_model(
     hydra_overrides_extra=[],
     apply_postprocessing=True,
 ) -> torch.nn.Module:
-    assert variant in VARIANTS, f"only accepted variants are {VARIANTS}"
+    if variant not in variant_to_config_mapping:
+        raise ValueError(f"variant must be one of {list(variant_to_config_mapping)}")
 
     return build_sam2(
         config_file=variant_to_config_mapping[variant],

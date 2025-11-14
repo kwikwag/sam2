@@ -15,7 +15,6 @@ from PIL import Image
 from torch.nn.attention import SDPBackend
 from tqdm import tqdm
 
-VARIANTS: List[str] = ["tiny", "small", "base_plus", "large"]
 
 variant_to_config_mapping: Dict[str, str] = {
     "tiny": "sam2_hiera_t.yaml",
@@ -24,6 +23,8 @@ variant_to_config_mapping: Dict[str, str] = {
     "large": "sam2_hiera_l.yaml",
 }
 
+IS_CUDA_AVAILABLE = torch.cuda.is_available()
+DEFAULT_DEVICE = torch.device("cuda" if IS_CUDA_AVAILABLE else "cpu")
 
 def get_sdp_backends(dropout_p: float) -> Union[List[SDPBackend], SDPBackend]:
     backends = []
@@ -183,7 +184,7 @@ def load_video_frames(
     img_mean=(0.485, 0.456, 0.406),
     img_std=(0.229, 0.224, 0.225),
     async_loading_frames=False,
-    compute_device=torch.device("cuda"),
+    compute_device=DEFAULT_DEVICE,
 ):
     """
     Load the video frames from video_path. The frames are resized to image_size as in
@@ -224,7 +225,7 @@ def load_video_frames_from_jpg_images(
     img_mean=(0.485, 0.456, 0.406),
     img_std=(0.229, 0.224, 0.225),
     async_loading_frames=False,
-    compute_device=torch.device("cuda"),
+    compute_device=DEFAULT_DEVICE,
 ):
     """
     Load the video frames from a directory of JPEG files ("<frame_index>.jpg" format).
@@ -290,7 +291,7 @@ def load_video_frames_from_video_file(
     offload_video_to_cpu,
     img_mean=(0.485, 0.456, 0.406),
     img_std=(0.229, 0.224, 0.225),
-    compute_device=torch.device("cuda"),
+    compute_device=DEFAULT_DEVICE,
 ):
     """Load the video frames from a video file."""
     import decord
